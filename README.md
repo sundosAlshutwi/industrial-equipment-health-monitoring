@@ -1,4 +1,4 @@
-# 🏭 Industrial Equipment Health Monitoring
+# Industrial Equipment Health Monitoring
 
 An interactive AI-powered dashboard that analyzes IoT sensor data from industrial machinery to **predict equipment failure in real time**.
 

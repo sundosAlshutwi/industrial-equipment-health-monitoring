@@ -4,11 +4,14 @@ import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
 import pickle
+import os
 
-with open('/Users/sundosnasser/data_sience_Project/rf_model.pkl', 'rb') as f:
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+with open(os.path.join(BASE_DIR, 'rf_model.pkl'), 'rb') as f:
     model = pickle.load(f)
 
-df = pd.read_csv('/Users/sundosnasser/data_sience_Project/ai4i2020.csv')
+df = pd.read_csv(os.path.join(BASE_DIR, 'ai4i2020.csv'))
 df.columns = df.columns.str.strip()
 
 air_col = [c for c in df.columns if 'Air' in c][0]
@@ -29,7 +32,7 @@ rot_speed = st.sidebar.slider("Rotational Speed [rpm]", 1168, 2886, 1500)
 torque = st.sidebar.slider("Torque [Nm]", 3.8, 76.6, 40.0)
 tool_wear = st.sidebar.slider("Tool Wear [min]", 0, 253, 100)
 machine_type = st.sidebar.selectbox("Machine Type", [0, 1, 2],
-                                     format_func=lambda x: ["L", "M", "H"][x])
+                                     format_func=lambda x: ["H", "L", "M"][x])  # LabelEncoder order: H=0, L=1, M=2
 
 input_data = np.array([[machine_type, air_temp, process_temp,
                          rot_speed, torque, tool_wear]])
@@ -89,7 +92,7 @@ col7.metric("F1-Score", "0.75")
 
 st.subheader("Feature Importance")
 feat_imp = pd.DataFrame({
-    'Feature': ['Torque', 'Rot Speed', 'Tool Wear', 'Air Temp', 'Process Temp', 'Type'],
+    'Feature': ['Type', 'Air Temp', 'Process Temp', 'Rot Speed', 'Torque', 'Tool Wear'],  # same order as training features
     'Importance': model.feature_importances_
 }).sort_values('Importance', ascending=False).reset_index(drop=True)
 
